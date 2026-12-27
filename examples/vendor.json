@@ -1,0 +1,12 @@
+{
+  "dataset": "fictional-routing-v1",
+  "vendor": "IPTO example",
+  "policy": "uniform-v1",
+  "environment": "routing-v1",
+  "reward_spec": "One point for delivery, zero otherwise",
+  "seed": 42,
+  "split": "train",
+  "terms": "MIT; fictional example only",
+  "training": true,
+  "redistribution": true
+}

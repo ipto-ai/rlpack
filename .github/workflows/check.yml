@@ -1,0 +1,26 @@
+name: Round trip
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ".[test,lance]"
+      - run: ruff check --select E4,E7,E9,F .
+      - run: python -m pytest -q
+      - run: python examples/showcase.py
+      - run: python examples/loopback.py --approve
+      - run: rlpack keygen test-private.pem test-public.pem
+      - run: rlpack pack examples/steps.jsonl sample.rlpack --metadata examples/vendor.json --sign test-private.pem
+      - run: rlpack verify sample.rlpack --vendor-key test-public.pem --source examples/steps.jsonl --for-training
+      - run: rlpack export sample.rlpack sample.lance --lance --vendor-key test-public.pem

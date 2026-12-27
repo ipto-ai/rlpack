@@ -1,0 +1,163 @@
+{
+  "python": "3.12.16",
+  "os": "Windows",
+  "machine": "AMD64",
+  "arrow": "27.0.0",
+  "lance": "15.0.0",
+  "numpy": "2.5.5",
+  "vortex": "0.99.0",
+  "zstandard": "0.26.0",
+  "decisions": {
+    "rows": 1048576,
+    "arrow_memory": 46399488,
+    "results": {
+      "jsonl": {
+        "bytes": 168770350,
+        "write_s": 7.4273
+      },
+      "gzip6": {
+        "bytes": 9084324,
+        "write_s": 2.3287
+      },
+      "jsonl_zstd17": {
+        "bytes": 7500267,
+        "write_s": 39.6311
+      },
+      "arrow_zstd": {
+        "bytes": 2955946,
+        "write_s": 0.0504,
+        "reward_ms": 3.715
+      },
+      "parquet_snappy": {
+        "bytes": 3388302,
+        "write_s": 0.228,
+        "reward_ms": 11.331
+      },
+      "parquet_zstd": {
+        "bytes": 2806487,
+        "write_s": 0.8708,
+        "reward_ms": 11.711
+      },
+      "lance22": {
+        "bytes": 4110083,
+        "write_s": 0.0386,
+        "reward_ms": 19.955
+      },
+      "vortex": {
+        "bytes": 3705068,
+        "write_s": 0.0724,
+        "reward_ms": 5.745
+      },
+      "rlpack": {
+        "bytes": 2637218,
+        "write_s": 0.5284,
+        "reward_ms": 5.815,
+        "audit_s": 0.0884,
+        "episode_frame_bytes": 88982,
+        "episode_decoded_bytes": 381340
+      }
+    }
+  },
+  "tokens": {
+    "rows": 16384,
+    "arrow_memory": 11407360,
+    "results": {
+      "jsonl": {
+        "bytes": 25976803,
+        "write_s": 1.0187
+      },
+      "gzip6": {
+        "bytes": 11014719,
+        "write_s": 2.1193
+      },
+      "jsonl_zstd17": {
+        "bytes": 5700517,
+        "write_s": 18.7572
+      },
+      "arrow_zstd": {
+        "bytes": 4378722,
+        "write_s": 0.0231,
+        "reward_ms": 0.622
+      },
+      "parquet_snappy": {
+        "bytes": 7374687,
+        "write_s": 0.1425,
+        "reward_ms": 1.116
+      },
+      "parquet_zstd": {
+        "bytes": 4136573,
+        "write_s": 1.1589,
+        "reward_ms": 1.102
+      },
+      "lance22": {
+        "bytes": 6625732,
+        "write_s": 0.0324,
+        "reward_ms": 1.565
+      },
+      "vortex": {
+        "bytes": 6027044,
+        "write_s": 0.0318,
+        "reward_ms": 0.988
+      },
+      "rlpack": {
+        "bytes": 2873061,
+        "write_s": 0.4824,
+        "reward_ms": 1.043,
+        "audit_s": 0.0474,
+        "episode_frame_bytes": 2872137,
+        "episode_decoded_bytes": 3081452
+      }
+    }
+  },
+  "unique": {
+    "rows": 16384,
+    "arrow_memory": 11407360,
+    "results": {
+      "jsonl": {
+        "bytes": 26228438,
+        "write_s": 1.0551
+      },
+      "gzip6": {
+        "bytes": 11202261,
+        "write_s": 2.1564
+      },
+      "jsonl_zstd17": {
+        "bytes": 9632195,
+        "write_s": 23.6907
+      },
+      "arrow_zstd": {
+        "bytes": 7373522,
+        "write_s": 0.0188,
+        "reward_ms": 0.678
+      },
+      "parquet_snappy": {
+        "bytes": 7533440,
+        "write_s": 0.1351,
+        "reward_ms": 0.851
+      },
+      "parquet_zstd": {
+        "bytes": 7160423,
+        "write_s": 0.9079,
+        "reward_ms": 1.233
+      },
+      "lance22": {
+        "bytes": 6752689,
+        "write_s": 0.0326,
+        "reward_ms": 1.575
+      },
+      "vortex": {
+        "bytes": 6177532,
+        "write_s": 0.0286,
+        "reward_ms": 0.742
+      },
+      "rlpack": {
+        "bytes": 6116807,
+        "write_s": 1.0449,
+        "reward_ms": 1.434,
+        "audit_s": 0.0613,
+        "episode_frame_bytes": 6115850,
+        "episode_decoded_bytes": 6195764
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ipto-rlpack"
+version = "0.1.0a1"
+description = "Signed reinforcement learning rollouts and direct peer transfers, powered by IPTO"
+requires-python = ">=3.11"
+readme = "README.md"
+license = "MIT"
+authors = [{name="Dipankar Sarkar"}, {name="IPTO contributors"}]
+dependencies = ["pyarrow>=20", "numpy>=2", "cryptography>=46", "vortex-data==0.99.0", "zstandard>=0.23"]
+
+[project.urls]
+Repository = "https://github.com/ipto-ai/rlpack"
+
+[project.optional-dependencies]
+lance = ["pylance>=15"]
+test = ["pytest>=8", "ruff>=0.12"]
+
+[project.scripts]
+rlpack = "rlpack.__main__:main"
+
+[tool.setuptools]
+packages = ["rlpack"]
+
+[tool.ruff]
+line-length = 100

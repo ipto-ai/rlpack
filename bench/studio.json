@@ -1,0 +1,92 @@
+[
+  {
+    "domain": "creative",
+    "text": false,
+    "steps": 432,
+    "replay": true,
+    "jsonl": 97585,
+    "rlpack": 1792,
+    "zstd17": 1881
+  },
+  {
+    "domain": "creative",
+    "text": true,
+    "steps": 432,
+    "replay": true,
+    "jsonl": 195469,
+    "rlpack": 5001,
+    "zstd17": 5924
+  },
+  {
+    "domain": "engineering",
+    "text": false,
+    "steps": 432,
+    "replay": true,
+    "jsonl": 97621,
+    "rlpack": 1793,
+    "zstd17": 1879
+  },
+  {
+    "domain": "engineering",
+    "text": true,
+    "steps": 432,
+    "replay": true,
+    "jsonl": 213281,
+    "rlpack": 5662,
+    "zstd17": 6628
+  },
+  {
+    "domain": "finance",
+    "text": false,
+    "steps": 432,
+    "replay": true,
+    "jsonl": 97601,
+    "rlpack": 1796,
+    "zstd17": 1874
+  },
+  {
+    "domain": "finance",
+    "text": true,
+    "steps": 432,
+    "replay": true,
+    "jsonl": 204275,
+    "rlpack": 5094,
+    "zstd17": 6027
+  },
+  {
+    "domain": "medical",
+    "text": false,
+    "steps": 432,
+    "replay": true,
+    "jsonl": 97514,
+    "rlpack": 1809,
+    "zstd17": 1865
+  },
+  {
+    "domain": "medical",
+    "text": true,
+    "steps": 432,
+    "replay": true,
+    "jsonl": 201496,
+    "rlpack": 4984,
+    "zstd17": 5889
+  },
+  {
+    "domain": "organization",
+    "text": false,
+    "steps": 432,
+    "replay": true,
+    "jsonl": 97568,
+    "rlpack": 1807,
+    "zstd17": 1869
+  },
+  {
+    "domain": "organization",
+    "text": true,
+    "steps": 432,
+    "replay": true,
+    "jsonl": 205579,
+    "rlpack": 5168,
+    "zstd17": 6086
+  }
+]

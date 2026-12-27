@@ -1,0 +1,4 @@
+include CHANGELOG.md CONTRIBUTING.md RELEASES.md SECURITY.md
+recursive-include docs *.md *.png
+recursive-include examples *.md *.json *.jsonl *.py
+recursive-include bench *.py *.md *.json

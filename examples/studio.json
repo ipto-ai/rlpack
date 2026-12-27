@@ -1,0 +1,12 @@
+{
+  "dataset":"fictional-finance",
+  "vendor":"IPTO example",
+  "policy":"linear-bandit-v1",
+  "environment":"RL-studio finance exercise",
+  "reward_spec":"Correct action +1, incorrect action -1",
+  "seed":42,
+  "split":"train",
+  "terms":"Fictional local exercise only",
+  "training":true,
+  "redistribution":false
+}

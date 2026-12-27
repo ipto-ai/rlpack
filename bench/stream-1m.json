@@ -1,0 +1,13 @@
+{
+  "platform": "Windows",
+  "rows": 1048576,
+  "bytes": 2544293,
+  "create_s": 0.5637238000053912,
+  "audit_s": 0.1165004999784287,
+  "shuffle_s": 0.1712755000044126,
+  "targets_s": 0.04286149999825284,
+  "initial_peak": 69685248,
+  "writer_peak": 95649792,
+  "stream_peak": 95649792,
+  "learning_peak": 103866368
+}

@@ -1,0 +1,92 @@
+# RLPack
+
+**Send a compact, signed rollout to a lab. Verify its source, inspect the rewards and replay the decisions before training.** Powered by [IPTO](https://www.ipto.ai).
+
+[Run the examples](examples/README.md) · [Format](docs/format.md) · [Peer transfer](docs/transfer.md) · [Benchmarks](bench/README.md) · [Trust model](SECURITY.md) · [Roadmap](RELEASES.md)
+
+RLPack packages a single reinforcement learning run or shard in one `.rlpack` file. It uses **specialized decision and outcome streams, Vortex and Zstandard level 17 by default**. Repeated actions and behavior probabilities can share one byte. Each distinct prompt is stored once per group. Readers can sum rewards without decompressing prompts and gather shuffled rows while decoding each selected group once.
+
+On a synthetic million-step rollout the signed file occupied **2.34 MB**. With repeated prompts it used **53% fewer bytes than stock Vortex**; with unique prompts and dense rewards the saving was **1.6%**. Native Vortex wrote all three workloads faster. [Measurements, settings and tradeoffs](bench/README.md).
+
+The [variable-length benchmark](bench/README.md#variable-length-trajectories) also found a case where RLPack was 1.7% larger than Vortex. For frequent random episode reads, consider native training storage. [Evidence required for broader integrations](docs/readiness.md).
+
+![Verified RL-studio finance trace: 432 decisions, 97,601 bytes of JSONL, 1,796 bytes packaged, exact replay](docs/replay.png)
+
+## Five experiments in one command
+
+```sh
+python -m pip install -e .
+python examples/showcase.py
+```
+
+Walk through [warehouse returns and distributed sampling, shared-prompt training, off-policy evaluation, rejected deliveries and streaming generation](examples/README.md). Try `python examples/loopback.py --approve` for a separate two-peer transfer on one machine.
+
+## Run a local delivery
+
+Use Python 3.12 in a virtual environment and a private working directory outside any synced folder. From a checkout:
+
+```sh
+python -m pip install -e ".[lance]"
+rlpack keygen private.pem vendor.pem
+rlpack pack examples/steps.jsonl run.rlpack --metadata examples/vendor.json --sign private.pem
+rlpack verify run.rlpack --vendor-key vendor.pem --source examples/steps.jsonl --for-training
+rlpack export run.rlpack replay.jsonl --vendor-key vendor.pem
+rlpack export run.rlpack replay.lance --lance --vendor-key vendor.pem
+```
+
+The [wheel](https://github.com/ipto-ai/rlpack/releases/tag/v0.1.0-alpha.1) also installs the CLI and Python API. Install `pylance>=15` for optional Lance export. Keep `private.pem` private. These example permissions apply only to the fictional fixture. For real data, document the grant, policy revision, environment, reward definition, split, seed and upstream fingerprint in your [metadata](examples/vendor.json). Set `training` and `redistribution` independently. Review the original agreement.
+
+## Protected peer transfer
+
+Each endpoint has a separate identity. Exchange public certificates and the vendor public key over an independently authenticated channel. Example on one machine:
+
+```sh
+rlpack peer-init owner
+rlpack peer-init reader
+rlpack send run.rlpack --identity owner --peer-cert reader/cert.pem --vendor-key vendor.pem --approve
+```
+
+In a second terminal:
+
+```sh
+rlpack receive copy.rlpack --host 127.0.0.1 --identity reader --peer-cert owner/cert.pem --vendor-key vendor.pem
+```
+
+The sender approves one file for one pinned peer. Both endpoints authenticate with TLS 1.3. The receiver verifies the transfer digest, vendor signature, frame hashes and RL structure before publishing a new file. Use `--sha256` to bind the receipt to a specific agreed delivery. [Two-machine setup, size limits and interrupted transfers](docs/transfer.md).
+
+## Process a rollout
+
+```python
+from rlpack import Reader
+
+with Reader("run.rlpack", "vendor.pem", training=True) as run:
+    report = run.audit()  # verify the complete delivery once
+    episode = run.episode(1)
+    sample = run.take([2, 0, 2], columns=["action_id", "reward"])
+    for batch in run.batches(["reward", "terminated", "truncated"]):
+        print(batch.num_rows)
+```
+
+For parallel generation, use one writer per worker with `write_batches(batches, output, private_key, info)` and Arrow `RecordBatch` inputs matching `rlpack.schema()`. Seal each shard at an episode boundary. Keep signing keys at a controlled publishing step. [See the generator](bench/run.py) and [field definitions](docs/format.md). For token batches use `schema(tokens=True)`, `write_batches(..., tokens=True)` and specify the tokenizer revision. JSONL ingestion requires `--tokens` or `--include-text` to admit those fields.
+
+Before combining train and evaluation shards, run `rlpack check-set train.rlpack test.rlpack --vendor-key vendor.pem`. It rejects identical deliveries and shared observation IDs across splits within one dataset and environment. Check related subjects and near-duplicates separately. For repeated random access to long contexts, try smaller groups or materialize Lance once.
+
+## Reproduce the finance replay
+
+With [RL-studio](https://github.com/ipto-ai/RL-studio) installed and its fictional `examples/finance.csv` copied locally:
+
+```sh
+rl-studio trace finance.csv --allow-training --out finance.jsonl
+rlpack pack finance.jsonl finance.rlpack --studio --sign private.pem --metadata examples/studio.json
+rlpack verify finance.rlpack --vendor-key vendor.pem --source finance.jsonl
+rlpack export finance.rlpack decisions.jsonl --vendor-key vendor.pem
+rl-studio replay finance.csv --allow-training --trace decisions.jsonl
+```
+
+The 432-decision finance exercise reproduced the original JSONL byte for byte. Other producers may use different numeric spelling or whitespace. `export` reports whether the bytes match. [DMT CLI](https://github.com/ipto-ai/dmt-cli) can independently fingerprint shards within its 64 MiB limit. This project is a standalone CLI and library. Desktop and mobile approvals are unchanged.
+
+## Scope
+
+Experimental, discrete-action step schema. No automatic sales, relay, NAT traversal, key revocation or encrypted storage at rest. Protect unencrypted data and keys. A signature ties bytes and assertions to the trusted key; check identity, consent, labeling, training rights and model impact independently. Keep originals as the format evolves. [Security](SECURITY.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+
+Maintainer: [Dipankar Sarkar](https://github.com/dipankar).

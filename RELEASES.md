@@ -1,0 +1,13 @@
+# Release plan
+
+[Changelog](CHANGELOG.md) · [Public project](https://github.com/orgs/ipto-ai/projects/1)
+
+[Adapter and outreach readiness criteria](docs/readiness.md)
+
+## [v0.1.0-alpha.2](https://github.com/ipto-ai/rlpack/milestone/1)
+
+Reproduce transfers on physical devices, publish adversarial and high-entropy benchmark distributions, and validate a cross-language fixture. Require decoded value equality, clear disclosure of read amplification and a refused transfer for the wrong peer.
+
+## [v0.1.0-alpha.3](https://github.com/ipto-ai/rlpack/milestone/2)
+
+Measure random sampling and accelerator ingestion. Specify multi-shard snapshots, corrections, expiry and key rotation before recommending long-lived distribution.

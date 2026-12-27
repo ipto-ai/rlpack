@@ -1,0 +1,260 @@
+{
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel",
+  "rlpack": "0.1.0a1",
+  "arrow": "27.0.0",
+  "lance": "15.0.0",
+  "numpy": "2.5.5",
+  "vortex": "0.99.0",
+  "zstandard": "0.26.0",
+  "seed": 2026,
+  "rlpack_ipc_parquet_group_rows": 32768,
+  "writes": 1,
+  "reward_open_and_sum_median_runs": 5,
+  "reward_warmups": 1,
+  "episode_reads": 100,
+  "episode_warmups": 5,
+  "episode_lookup": "RLPack by ID; baselines given exact row spans",
+  "grid": {
+    "rows": 98304,
+    "arrow_bytes": 4349952,
+    "episodes": 7284,
+    "length_min_median_max": [
+      1,
+      13.0,
+      24
+    ],
+    "terminated": 6589,
+    "truncated": 695,
+    "distinct_observations": 33620,
+    "distinct_probabilities": 2,
+    "action_count_range": [
+      4,
+      4
+    ],
+    "repeat_fraction": 0.6323,
+    "nonzero_rewards": 6589,
+    "reward_sum": 6589.0,
+    "rlpack_decisions": "specialized",
+    "rlpack_exact_and_audited": true,
+    "rlpack_read_example": {
+      "episode_id": 5282,
+      "steps": 13,
+      "compressed_frame_bytes": 39455,
+      "decompressed_frame_bytes": 860212,
+      "returned_arrow_bytes": 576
+    },
+    "results": {
+      "rlpack": {
+        "bytes": 120024,
+        "write_s": 0.12192,
+        "reward_ms": 1.0658,
+        "episode_p50_ms": 2.987,
+        "episode_p95_ms": 3.9328,
+        "episode_arrow_buffers_p50_bytes": 576.0
+      },
+      "vortex": {
+        "bytes": 346972,
+        "write_s": 0.01954,
+        "reward_ms": 0.7164,
+        "episode_p50_ms": 0.2774,
+        "episode_p95_ms": 0.3181,
+        "episode_arrow_buffers_p50_bytes": 577.0
+      },
+      "arrow_zstd": {
+        "bytes": 261266,
+        "write_s": 0.00644,
+        "reward_ms": 0.9083,
+        "episode_p50_ms": 0.7182,
+        "episode_p95_ms": 0.8894,
+        "episode_arrow_buffers_p50_bytes": 1449984.0
+      },
+      "lance22": {
+        "bytes": 393607,
+        "write_s": 0.01022,
+        "reward_ms": 2.0222,
+        "episode_p50_ms": 0.5636,
+        "episode_p95_ms": 0.649,
+        "episode_arrow_buffers_p50_bytes": 576.0
+      },
+      "parquet_zstd17": {
+        "bytes": 335386,
+        "write_s": 0.18043,
+        "reward_ms": 1.3675,
+        "episode_p50_ms": 0.7743,
+        "episode_p95_ms": 0.9253,
+        "episode_arrow_buffers_p50_bytes": 1449984.0
+      },
+      "jsonl_zstd17": {
+        "bytes": 569395,
+        "write_s": 3.04353,
+        "reward_ms": 35.4677,
+        "episode_p50_ms": 11.3203,
+        "episode_p95_ms": 17.6813,
+        "episode_arrow_buffers_p50_bytes": 576.0
+      }
+    }
+  },
+  "wide_sparse": {
+    "rows": 98304,
+    "arrow_bytes": 4349952,
+    "episodes": 2161,
+    "length_min_median_max": [
+      1,
+      34.0,
+      128
+    ],
+    "terminated": 1988,
+    "truncated": 173,
+    "distinct_observations": 98304,
+    "distinct_probabilities": 98304,
+    "action_count_range": [
+      257,
+      65536
+    ],
+    "repeat_fraction": 0.0001,
+    "nonzero_rewards": 1988,
+    "reward_sum": 56.0,
+    "rlpack_decisions": "vortex",
+    "rlpack_exact_and_audited": true,
+    "rlpack_read_example": {
+      "episode_id": 1287,
+      "steps": 40,
+      "compressed_frame_bytes": 661217,
+      "decompressed_frame_bytes": 932648,
+      "returned_arrow_bytes": 1770
+    },
+    "results": {
+      "rlpack": {
+        "bytes": 1985165,
+        "write_s": 0.20415,
+        "reward_ms": 1.0522,
+        "episode_p50_ms": 3.5976,
+        "episode_p95_ms": 3.8132,
+        "episode_arrow_buffers_p50_bytes": 1748.0
+      },
+      "vortex": {
+        "bytes": 1996996,
+        "write_s": 0.01797,
+        "reward_ms": 0.843,
+        "episode_p50_ms": 0.3447,
+        "episode_p95_ms": 0.4566,
+        "episode_arrow_buffers_p50_bytes": 1748.0
+      },
+      "arrow_zstd": {
+        "bytes": 2065346,
+        "write_s": 0.00578,
+        "reward_ms": 1.138,
+        "episode_p50_ms": 0.6608,
+        "episode_p95_ms": 0.8398,
+        "episode_arrow_buffers_p50_bytes": 1449984.0
+      },
+      "lance22": {
+        "bytes": 2100561,
+        "write_s": 0.0091,
+        "reward_ms": 2.5965,
+        "episode_p50_ms": 0.9861,
+        "episode_p95_ms": 1.2156,
+        "episode_arrow_buffers_p50_bytes": 1748.0
+      },
+      "parquet_zstd17": {
+        "bytes": 2642385,
+        "write_s": 0.307,
+        "reward_ms": 1.2903,
+        "episode_p50_ms": 0.9951,
+        "episode_p95_ms": 1.2189,
+        "episode_arrow_buffers_p50_bytes": 1449984.0
+      },
+      "jsonl_zstd17": {
+        "bytes": 2930423,
+        "write_s": 6.90577,
+        "reward_ms": 53.4872,
+        "episode_p50_ms": 25.5583,
+        "episode_p95_ms": 52.9634,
+        "episode_arrow_buffers_p50_bytes": 1748.0
+      }
+    }
+  },
+  "wide_dense": {
+    "rows": 98304,
+    "arrow_bytes": 4349952,
+    "episodes": 2161,
+    "length_min_median_max": [
+      1,
+      34.0,
+      128
+    ],
+    "terminated": 1988,
+    "truncated": 173,
+    "distinct_observations": 98304,
+    "distinct_probabilities": 98304,
+    "action_count_range": [
+      257,
+      65536
+    ],
+    "repeat_fraction": 0.0001,
+    "nonzero_rewards": 98304,
+    "reward_sum": -172.74460670416502,
+    "rlpack_decisions": "vortex",
+    "rlpack_exact_and_audited": true,
+    "rlpack_read_example": {
+      "episode_id": 1287,
+      "steps": 40,
+      "compressed_frame_bytes": 910627,
+      "decompressed_frame_bytes": 932648,
+      "returned_arrow_bytes": 1770
+    },
+    "results": {
+      "rlpack": {
+        "bytes": 2733402,
+        "write_s": 0.30881,
+        "reward_ms": 3.8232,
+        "episode_p50_ms": 4.7471,
+        "episode_p95_ms": 5.7342,
+        "episode_arrow_buffers_p50_bytes": 1748.0
+      },
+      "vortex": {
+        "bytes": 2688372,
+        "write_s": 0.0186,
+        "reward_ms": 1.0965,
+        "episode_p50_ms": 0.3512,
+        "episode_p95_ms": 0.4937,
+        "episode_arrow_buffers_p50_bytes": 1748.0
+      },
+      "arrow_zstd": {
+        "bytes": 2812986,
+        "write_s": 0.01003,
+        "reward_ms": 2.1568,
+        "episode_p50_ms": 0.8282,
+        "episode_p95_ms": 1.4177,
+        "episode_arrow_buffers_p50_bytes": 1449984.0
+      },
+      "lance22": {
+        "bytes": 2868856,
+        "write_s": 0.01003,
+        "reward_ms": 2.6436,
+        "episode_p50_ms": 0.8498,
+        "episode_p95_ms": 1.2352,
+        "episode_arrow_buffers_p50_bytes": 1748.0
+      },
+      "parquet_zstd17": {
+        "bytes": 3569036,
+        "write_s": 0.39081,
+        "reward_ms": 2.4173,
+        "episode_p50_ms": 1.2133,
+        "episode_p95_ms": 1.5004,
+        "episode_arrow_buffers_p50_bytes": 1449984.0
+      },
+      "jsonl_zstd17": {
+        "bytes": 3677463,
+        "write_s": 9.25182,
+        "reward_ms": 50.5281,
+        "episode_p50_ms": 22.8269,
+        "episode_p95_ms": 31.3583,
+        "episode_arrow_buffers_p50_bytes": 1748.0
+      }
+    }
+  },
+  "elapsed_s": 30.77
+}
