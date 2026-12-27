@@ -2,7 +2,7 @@
 
 [Changelog](CHANGELOG.md) · [Public project](https://github.com/orgs/ipto-ai/projects/1)
 
-[Adapter and outreach readiness criteria](docs/readiness.md)
+[Adapter and outreach readiness criteria](docs/readiness.md) · [Cross-project tracker](https://github.com/ipto-ai/.github/issues/10) · [IPTO roadmap](https://github.com/ipto-ai/.github/blob/main/ROADMAP.md)
 
 ## [v0.1.0-alpha.2](https://github.com/ipto-ai/rlpack/milestone/1)
 

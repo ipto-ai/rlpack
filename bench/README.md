@@ -1,6 +1,6 @@
 # Is a specialized rollout format worth it?
 
-For the measured workloads, use RLPack for compact, authenticated delivery, native Vortex or Lance for frequent random reads, and Arrow batches in the generator. The largest storage savings came from shared prompts. Signed frames add CPU work; they also let a recipient verify selected bytes before decoding. [Raw results](optimized.json) · [Initial Vortex-based prototype](windows.json) · [Benchmark](run.py) · [Format](../docs/format.md)
+RLPack stored 1,048,576 decisions in 2.34 MB, including the signature and provenance. The tests below measure how many bytes a lab downloads, how long verification takes and how much data a reader loads to retrieve one episode. [Raw results](optimized.json) · [Initial Vortex-based prototype](windows.json) · [Benchmark](run.py) · [Format](../docs/format.md)
 
 ## Same logical rows, different encodings
 
@@ -19,7 +19,7 @@ Total file sizes in decimal MB, including RLPack's signature and metadata. Other
 | Earlier RLPack prototype | 2.637 | 2.873 | 6.117 |
 | **RLPack v1 alpha** | **2.340** | **2.860** | **6.078** |
 
-For decisions, RLPack used 2.23 bytes per step and 16.6% less space than Parquet Zstd 17. Repeated prompts saved 31% against that baseline; unique prompts saved 15%. Against native Vortex, unique prompts saved just 1.6% and took about 58 times as long to write. Dense data close to its entropy limit is a poor reason to pay for extra compression unless transfer cost or verification justifies it.
+For decisions, RLPack used 2.23 bytes per step and 16.6% less space than Parquet Zstd 17. Repeated prompts saved 31% against that baseline; unique prompts saved 15%. With unique prompts the signed file was 1.6% smaller than native Vortex. Writing it took 1.505 seconds for RLPack and 0.026 seconds for Vortex.
 
 ## Processing and read amplification
 
@@ -45,7 +45,7 @@ A [second benchmark](workloads.py) checks three other 98,304-step distributions.
 | Wide actions, sparse rewards | 1,985,165 | 0.6% smaller | 3.60 / 3.81 ms |
 | Wide actions, dense rewards | 2,733,402 | 1.7% larger | 4.75 / 5.73 ms |
 
-On these three workloads RLPack wrote 6–17 times slower than native Vortex and median episode retrieval was 10–14 times slower. If a lab primarily reads random episodes, measure the tradeoff before choosing the delivery format as its training store.
+On these three workloads, writing a signed file took 6–17 times as long as writing native Vortex. Looking up and verifying one episode took 10–14 times as long at the median as reading an already located episode in Vortex. RLPack decompresses the groups that contain the requested steps. The [group size experiment](#processing-and-read-amplification) shows how to reduce the bytes each request reads.
 
 ## Generation and replay
 

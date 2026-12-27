@@ -1,14 +1,33 @@
 # RLPack
 
-**Send a compact, signed rollout to a lab. Verify its source, inspect the rewards and replay the decisions before training.** Powered by [IPTO](https://www.ipto.ai).
+**1,048,576 reinforcement learning decisions in a 2.34 MB signed file.** On this synthetic rollout, RLPack used **36.8% fewer bytes than Vortex** and **16.6% fewer than Parquet with Zstd 17**. Verifying the signature and checking every record took 0.126 seconds on the test machine.
 
-[Run the examples](examples/README.md) · [Format](docs/format.md) · [Peer transfer](docs/transfer.md) · [Benchmarks](bench/README.md) · [Trust model](SECURITY.md) · [Roadmap](RELEASES.md)
+[IPTO](https://www.ipto.ai) built RLPack so a lab can verify the vendor’s signature, check the stated permissions and replay decisions before training. **All ten fictional [RL-studio traces](bench/studio.json) replayed byte for byte.** One finance trace went from 97,601 bytes of JSONL to 1,796 bytes signed.
 
-RLPack packages a single reinforcement learning run or shard in one `.rlpack` file. It uses **specialized decision and outcome streams, Vortex and Zstandard level 17 by default**. Repeated actions and behavior probabilities can share one byte. Each distinct prompt is stored once per group. Readers can sum rewards without decompressing prompts and gather shuffled rows while decoding each selected group once.
+## File sizes by workload
 
-On a synthetic million-step rollout the signed file occupied **2.34 MB**. With repeated prompts it used **53% fewer bytes than stock Vortex**; with unique prompts and dense rewards the saving was **1.6%**. Native Vortex wrote all three workloads faster. [Measurements, settings and tradeoffs](bench/README.md).
+| Synthetic workload (steps) | Signed RLPack | Vortex | Lance 2.2 | Arrow IPC Zstd | Parquet Zstd 17 | JSONL Zstd 17 |
+|---|---:|---:|---:|---:|---:|---:|
+| Decisions (1,048,576) | **2.340** | 3.705 | 4.110 | 2.956 | 2.806 | 7.500 |
+| Shared prompts (16,384) | **2.860** | 6.027 | 6.626 | 4.379 | 4.137 | 5.701 |
+| Unique prompts (16,384) | **6.078** | 6.178 | 6.753 | 7.374 | 7.160 | 9.632 |
+| Repeated grid actions (98,304) | **0.120** | 0.347 | 0.394 | 0.261 | 0.335 | 0.569 |
+| Many possible actions, occasional rewards (98,304) | **1.985** | 1.997 | 2.101 | 2.065 | 2.642 | 2.930 |
+| Many possible actions, frequent rewards (98,304) | 2.733 | **2.688** | 2.869 | 2.813 | 3.569 | 3.677 |
 
-The [variable-length benchmark](bench/README.md#variable-length-trajectories) also found a case where RLPack was 1.7% larger than Vortex. For frequent random episode reads, consider native training storage. [Evidence required for broader integrations](docs/readiness.md).
+Sizes in decimal MB on Windows. Each format stores the same records. RLPack’s totals also include the signed index and source information. [See how we measured file size, write time and episode reads](bench/README.md).
+
+**Generating multiple answers to the same prompt?** RLPack stores that prompt once per group and keeps each answer’s tokens, probabilities and reward. On the shared-prompt workload this used **52.5% fewer bytes than Vortex**.
+
+[Try six examples](examples/README.md) · [Download the alpha and signed sample](https://github.com/ipto-ai/rlpack/releases/tag/v0.1.0-alpha.1) · [Peer transfer](docs/transfer.md) · [Trust model](SECURITY.md) · [IPTO roadmap](https://github.com/ipto-ai/.github/blob/main/ROADMAP.md) · [Open work](docs/readiness.md)
+
+## What a lab can do with one file
+
+- **Verify a delivery.** Check the vendor signature, compare the file with an agreed digest and confirm the declared training permission.
+- **Inspect the results.** Sum rewards without loading prompt text, or look up one episode by ID to see the decisions that led to an outcome.
+- **Prepare training batches.** Shuffle steps across workers, compute discounted returns or export a local Lance file for repeated sampling.
+
+The [file format](docs/format.md) combines specialized decision and reward encodings with Vortex and Zstandard level 17 by default.
 
 ![Verified RL-studio finance trace: 432 decisions, 97,601 bytes of JSONL, 1,796 bytes packaged, exact replay](docs/replay.png)
 
@@ -69,7 +88,7 @@ with Reader("run.rlpack", "vendor.pem", training=True) as run:
 
 For parallel generation, use one writer per worker with `write_batches(batches, output, private_key, info)` and Arrow `RecordBatch` inputs matching `rlpack.schema()`. Seal each shard at an episode boundary. Keep signing keys at a controlled publishing step. [See the generator](bench/run.py) and [field definitions](docs/format.md). For token batches use `schema(tokens=True)`, `write_batches(..., tokens=True)` and specify the tokenizer revision. JSONL ingestion requires `--tokens` or `--include-text` to admit those fields.
 
-Before combining train and evaluation shards, run `rlpack check-set train.rlpack test.rlpack --vendor-key vendor.pem`. It rejects identical deliveries and shared observation IDs across splits within one dataset and environment. Check related subjects and near-duplicates separately. For repeated random access to long contexts, try smaller groups or materialize Lance once.
+Before combining train and evaluation shards, run `rlpack check-set train.rlpack test.rlpack --vendor-key vendor.pem`. It rejects identical deliveries and shared observation IDs across splits within one dataset and environment. Check related subjects and near-duplicates separately.
 
 ## Reproduce the finance replay
 
