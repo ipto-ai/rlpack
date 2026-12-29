@@ -53,6 +53,47 @@ The [streaming test](stream.py) generates uniform random actions in 32,768-row b
 
 [RL-studio](https://github.com/ipto-ai/RL-studio/tree/cc92d6b30f855046454b11c4a10e1105afaa0211) generated ten policy traces across five fictional domains with and without text. All [ten reconstructed inputs](studio.json) replayed byte for byte. Finance with text compressed from 204,275 bytes to 5,094 bytes including the signature (6,027 bytes for plain Zstd 17). Without text it went from 97,601 to 1,796 bytes (1,874 for Zstd 17). These examples use a real policy implementation on fictional cases.
 
+## Where does token writing spend its time?
+
+The [token writer profile](token_writer.py) uses the two 16,384-step inputs
+from `run.py`. The trial samples the first 1,024 prompts. If all are distinct,
+it writes groups of 1,024. Otherwise it keeps the default limit of 32,768.
+Both use the existing v1 writer and Zstd level 17. Selection time is included.
+
+| Prompts | Group limit | File bytes | Median steps/s | Write ms (median / p95 / max) | Peak MiB |
+|---|---:|---:|---:|---:|---:|
+| Shared, default | 32,768 | 2,860,039 | 48,761 | 336 / 382 / 407 | 255.5 |
+| Shared, trial | 32,768 | 2,860,039 | 49,876 | 328 / 390 / 392 | 255.0 |
+| Unique, default | 32,768 | 6,077,540 | 26,080 | 628 / 706 / 734 | 290.1 |
+| Unique, trial | 1,024 | 6,118,310 | 51,129 | 320 / 398 / 693 | 183.0 |
+
+On unique prompts, the median time in Zstd fell from 586 to 243 ms.
+Vortex encoding rose from 11 to 36 ms. The file grew by 0.67%.
+Repeated prompts benefit from a larger shared dictionary. Treat the small
+timing difference on shared prompts as noise. A distinct first group can
+also miss later repetition, so the trial leaves the library default alone.
+
+The [80 samples](token-writer.json) come from 20 rounds on an Apple M1 Max
+with 64 GiB RAM, macOS, an internal APFS SSD and Python 3.12.16. Other tests
+ran on the same machine. Each round ran these commands in separate processes,
+reversing the order on alternate rounds. Install the Lance extra and, on
+Windows, psutil. Run from the repository root.
+
+```sh
+python -m bench.token_writer
+python -m bench.token_writer --adaptive
+python -m bench.token_writer --unique
+python -m bench.token_writer --unique --adaptive
+```
+
+P95 uses nearest rank. Peak is the maximum process high-water mark through
+the write, including imports and data generation. Runs above 512 MiB fail
+the budget check. The timer covers the whole write, with separate wall times
+for prefix construction, float32 probability planes, Vortex, Zstd and file
+sync. The remainder includes validation, framing and other I/O. Outside the
+timer, every decoded row and the bytes of the packed training arrays are
+checked, including sequence boundaries, masked labels and log probabilities.
+
 ## Reproduce
 
 ```sh
