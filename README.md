@@ -55,6 +55,38 @@ rlpack export run.rlpack replay.lance --lance --vendor-key vendor.pem
 
 The [wheel](https://github.com/ipto-ai/rlpack/releases/tag/v0.1.0-alpha.1) also installs the CLI and Python API. Install `pylance>=15` for optional Lance export. Keep `private.pem` private. These example permissions apply only to the fictional fixture. For real data, document the grant, policy revision, environment, reward definition, split, seed and upstream fingerprint in your [metadata](examples/vendor.json). Set `training` and `redistribution` independently. Review the original agreement.
 
+## Prepare an IPTO Network listing
+
+Use a trusted vendor public key and check the original grant. `network-listing` audits the signature, every frame and the rollout structure locally. It requires signed `redistribution: true` even for a preview. Training permission is independent. You must also have authority to list the dataset.
+
+```sh
+rlpack network-listing run.rlpack --vendor-key vendor.pem
+```
+
+For `examples/steps.jsonl` the entire preview is:
+
+```json
+{"name":"RLPack rollouts","kind":"dataset","modality":"trajectories","volume":"3","volume_unit":"steps"}
+```
+
+Only the step count varies. The listing excludes paths, vendor and dataset labels, fingerprints, terms, traces, text and rewards. If you’ve reviewed these fields and have permission, save a new file in a private folder:
+
+```sh
+rlpack network-listing run.rlpack --vendor-key vendor.pem --output listing.json --approve
+```
+
+RLPack repeats verification, refuses to overwrite an existing file and makes no network request. With a [DMT CLI](https://github.com/ipto-ai/dmt-cli) version that supports `network`, run `dmt-cli network draft listing.json` to preview the saved JSON locally. Check that `sent` is `false` and the five fields match your review.
+
+For optional account access, follow the login command’s browser instructions with your supplier account or invite. Check your organization and matches:
+
+```sh
+dmt-cli network login
+dmt-cli network me
+dmt-cli network matches
+```
+
+Only if you want to send the reviewed metadata to your supplier organization, run `dmt-cli network draft listing.json --confirm`. Pass only `listing.json`. Keep the package, keys and audit report private. Complete the rights and privacy review on the supplier website before submitting. Creating a draft grants no access to the rollout. DMT CLI manages credentials separately.
+
 ## Protected peer transfer
 
 Each endpoint has a separate identity. Exchange public certificates and the vendor public key over an independently authenticated channel. Example on one machine:

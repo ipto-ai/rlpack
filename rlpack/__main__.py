@@ -7,7 +7,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from .core import GROUP, Reader, destination, keygen, pack
+from .core import GROUP, Reader, destination, keygen, pack, verify
 from .schema import load_json, require
 
 
@@ -45,6 +45,35 @@ def check(args):
         if args.sha256:
             require(sha == args.sha256, "delivery SHA-256 mismatch")
         return report | {"verified": True, "sha256": sha}
+
+
+def network_listing(args):
+    """Preview or save local supplier metadata. DMT CLI handles account access."""
+    require(args.approve == (args.output is not None), "use --output and --approve together")
+    try:
+        report = verify(args.path, args.vendor_key)
+    except Exception:
+        # File and decoder errors can include paths or private input.
+        raise ValueError("package verification failed; check the shard and vendor key") from None
+    require(report["provenance"]["redistribution"] is True, "redistribution not permitted")
+    rows = report["quality"]["rows"]
+    require(type(rows) is int and rows > 0, "invalid step count")
+    listing = {
+        "name": "RLPack rollouts",
+        "kind": "dataset",
+        "modality": "trajectories",
+        "volume": str(rows),
+        "volume_unit": "steps",
+    }
+    if args.output is not None:
+        try:
+            with destination(args.output) as tmp:
+                tmp.write_text(json.dumps(listing, indent=2) + "\n", encoding="utf-8")
+        except OSError:
+            raise ValueError(
+                "cannot write listing; choose a new file in a writable folder"
+            ) from None
+    return listing
 
 
 def check_set(args):
@@ -160,6 +189,21 @@ def parser():
         "--for-training", action="store_true", help="Require declared training permission"
     )
     audit.set_defaults(handler=check)
+    listing = sub.add_parser(
+        "network-listing",
+        allow_abbrev=False,
+        help="Preview IPTO Network listing metadata locally after a full audit",
+        description="Requires signed redistribution permission. Prints only the draft fields. "
+        "No upload or account access.",
+        epilog="Use dmt-cli network login and dmt-cli network matches separately. "
+        "After reviewing the saved JSON, dmt-cli network draft FILE --confirm "
+        "creates a supplier draft.",
+    )
+    listing.add_argument("--output", type=Path, help="Save the reviewed JSON to a new file")
+    listing.add_argument(
+        "--approve", action="store_true", help="Confirm authority to list and save with --output"
+    )
+    listing.set_defaults(handler=network_listing)
     compare = sub.add_parser(
         "check-set", help="Audit shards and reject observation IDs shared across splits"
     )
@@ -169,7 +213,7 @@ def parser():
     output = sub.add_parser(
         "export", help="Verify and export JSONL or a Lance file for local replay"
     )
-    for cmd in (audit, output):
+    for cmd in (audit, output, listing):
         cmd.add_argument("path", type=Path)
         cmd.add_argument("--vendor-key", type=Path, required=True)
     output.add_argument("output", type=Path)
