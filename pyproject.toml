@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ipto-rlpack"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Signed reinforcement learning rollouts and direct peer transfers, powered by IPTO"
 requires-python = ">=3.11"
 readme = "README.md"

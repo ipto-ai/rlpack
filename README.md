@@ -19,7 +19,7 @@ Sizes in decimal MB on Windows. Each format stores the same records. RLPack’s 
 
 **Generating multiple answers to the same prompt?** RLPack stores that prompt once per group and keeps each answer’s tokens, probabilities and reward. On the shared-prompt workload this used **52.5% fewer bytes than Vortex**.
 
-[Try six examples](examples/README.md) · [Download the alpha and signed sample](https://github.com/ipto-ai/rlpack/releases/tag/v0.1.0-alpha.1) · [Peer transfer](docs/transfer.md) · [Trust model](SECURITY.md) · [IPTO roadmap](https://github.com/ipto-ai/.github/blob/main/ROADMAP.md) · [Open work](docs/readiness.md)
+[Try six examples](examples/README.md) · [Download v0.1.0-alpha.2 and the signed sample](https://github.com/ipto-ai/rlpack/releases/tag/v0.1.0-alpha.2) · [Peer transfer](docs/transfer.md) · [Trust model](SECURITY.md) · [IPTO roadmap](https://github.com/ipto-ai/.github/blob/main/ROADMAP.md) · [Open work](docs/readiness.md)
 
 ## What a lab can do with one file
 
@@ -53,7 +53,7 @@ rlpack export run.rlpack replay.jsonl --vendor-key vendor.pem
 rlpack export run.rlpack replay.lance --lance --vendor-key vendor.pem
 ```
 
-The [wheel](https://github.com/ipto-ai/rlpack/releases/tag/v0.1.0-alpha.1) also installs the CLI and Python API. Install `pylance>=15` for optional Lance export. Keep `private.pem` private. These example permissions apply only to the fictional fixture. For real data, document the grant, policy revision, environment, reward definition, split, seed and upstream fingerprint in your [metadata](examples/vendor.json). Set `training` and `redistribution` independently. Review the original agreement.
+The [wheel](https://github.com/ipto-ai/rlpack/releases/tag/v0.1.0-alpha.2) also installs the CLI and Python API. Install `pylance>=15` for optional Lance export. Keep `private.pem` private. These example permissions apply only to the fictional fixture. For real data, document the grant, policy revision, environment, reward definition, split, seed and upstream fingerprint in your [metadata](examples/vendor.json). Set `training` and `redistribution` independently. Review the original agreement.
 
 ## Prepare an IPTO Network listing
 
@@ -77,7 +77,7 @@ rlpack network-listing run.rlpack --vendor-key vendor.pem --output listing.json 
 
 RLPack repeats verification, refuses to overwrite an existing file and makes no network request. With a [DMT CLI](https://github.com/ipto-ai/dmt-cli) version that supports `network`, run `dmt-cli network draft listing.json` to preview the saved JSON locally. Check that `sent` is `false` and the five fields match your review.
 
-For optional account access, follow the login command’s browser instructions with your supplier account or invite. Check your organization and matches:
+Local preview works now. Connected supplier API rollout is pending. Once enabled, follow the login command’s browser instructions with your supplier account or invite. Check your organization and matches:
 
 ```sh
 dmt-cli network login
